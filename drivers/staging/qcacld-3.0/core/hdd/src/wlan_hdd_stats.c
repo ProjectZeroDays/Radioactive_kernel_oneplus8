@@ -5625,7 +5625,7 @@ QDF_STATUS wlan_hdd_get_mib_stats(struct hdd_adapter *adapter)
 		return ret;
 	}
 
-	hdd_debugfs_process_mib_stats(adapter, stats);
+	//hdd_debugfs_process_mib_stats(adapter, stats);
 
 	wlan_cfg80211_mc_cp_stats_free_stats_event(stats);
 	return ret;
