@@ -8200,7 +8200,11 @@ done:
 	trace_sched_task_util(p, cpumask_bits(candidates)[0], best_energy_cpu,
 			sync, fbt_env.need_idle, fbt_env.fastpath,
 			placement_boost, start_t, boosted, is_rtg,
+#ifdef CONFIG_OPCHAIN
 			get_rtg_status(p), is_uxtop);
+#else
+			get_rtg_status(p), start_cpu);
+#endif
 	return best_energy_cpu;
 
 fail:
@@ -9235,6 +9239,7 @@ static int detach_tasks(struct lb_env *env)
 		if (!same_cluster(env->dst_cpu, env->src_cpu))
 			env->flags |= LBF_IGNORE_PREFERRED_CLUSTER_TASKS;
 
+#ifdef CONFIG_OPCHAIN
 		if (capacity_of(env->dst_cpu) < capacity_of(env->src_cpu)) {
 			env->flags |= LBF_IGNORE_BIG_TASKS;
 			if (src_claim == 1)
@@ -9242,6 +9247,11 @@ static int detach_tasks(struct lb_env *env)
 			else if (src_claim == -1)
 				env->flags |= LBF_IGNORE_SLAVE;
 		}
+#else
+		if (capacity_orig_of(env->dst_cpu) <
+				capacity_orig_of(env->src_cpu))
+			env->flags |= LBF_IGNORE_BIG_TASKS;
+#endif
 	}
 
 redo:
