@@ -1,11 +1,11 @@
 {
   "kernel": {
-    "name": "Radioactive Kernel OP8/OP8Pro",
-    "version": "V2.0.7",
-    "link": "https://github.com/acuicultor/Radioactive_kernel_oneplus8/releases/download/V2.0.7/RadioactiveKernel_V2.0.7_OnePlus8-8PRO.zip",
+    "name": "Radioactive Kernel OP8/OP8Pro/OP8T",
+    "version": "V2.1.0",
+    "link": "https://github.com/acuicultor/Radioactive_kernel_oneplus8/releases/download/V2.1.0/RadioactiveKernel_V2.1.0_OnePlus8-8PRO.zip",
     "changelog_url": "https://raw.githubusercontent.com/acuicultor/Radioactive_kernel_oneplus8/release_r/updater/changelog.txt",
-    "date": "2020-10-27",
-    "sha1": "41fc305f95be58f7ef6e83b54c925deab9b1d987"
+    "date": "2020-11-24",
+    "sha1": "3aa9f2e052c8185f2cc7f821bff3456569925c4e"
   },
   "support": {
     "link": "https://forum.xda-developers.com/oneplus-8/oneplus-8--8-pro-cross-device-development/kernel-radioactive-kernel-v1-0-0-t4116263?nocache=1"           
